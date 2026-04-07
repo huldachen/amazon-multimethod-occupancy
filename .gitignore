@@ -1,0 +1,80 @@
+# ── R ──────────────────────────────────────────────────────────────────────────
+# R project / session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.Rproj
+
+# R model output (large binary files — regenerate by running the scripts)
+*ModelResults*.RData
+*DataSetUp*.RData
+*_BrazilNut*.RData
+DNA_*.RData
+
+# ── Python ─────────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+*.pyc
+
+# ── Data files (not included in repo) ──────────────────────────────────────────
+data/
+*.xlsx
+*.csv
+*.tsv
+# Exception: committed summary/example CSVs (remove the ! lines if you want none)
+# !figures/**/*.csv
+
+# ── Generated maps (hundreds of daily HTML files) ──────────────────────────────
+maps/
+
+# ── macOS ───────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── Microsoft Office temp files ────────────────────────────────────────────────
+~$*
+
+# ── Apple Pages / Keynote ──────────────────────────────────────────────────────
+*.pages
+*.key
+*.numbers
+
+# ── Work-in-progress / personal notes ──────────────────────────────────────────
+Work-Note*
+*WorkNote*
+*MeetingNote*
+0416.ModelRevew/
+0423.DataReview/
+0511.DataReview/
+0615.DataReview/
+0810.DataReview/
+
+# ── Course / reference materials (not original work) ───────────────────────────
+MultispeciesOccupancy/
+
+# ── Reference PDFs (not authored by you) ───────────────────────────────────────
+Fragoso2016*
+Molecular Ecology Resources*
+neilson2005*
+
+# ── Old / draft versions ────────────────────────────────────────────────────────
+old/
+original-data/
+
+# ── Figures (full results withheld — only figures/example/ is committed) ───────
+# Exclude all real result figures to protect unpublished research outputs
+figures/camera_traps/
+figures/edna/
+figures/encounter/
+figures/signals/
+figures/cross_method/
+# Keep example figures
+!figures/example/
+!figures/example/**
+
+# ── Misc ───────────────────────────────────────────────────────────────────────
+*.log
+Thumbs.db

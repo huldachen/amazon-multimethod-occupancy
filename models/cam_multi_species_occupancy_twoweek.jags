@@ -1,0 +1,34 @@
+
+model {
+  # Priors
+  for (i in 1:n_species) {
+    alpha0[i] ~ dnorm(0, 0.01)
+    alpha1[i] ~ dnorm(0, 0.01)
+    alpha2[i] ~ dnorm(0, 0.01)
+    beta0[i] ~ dnorm(0, 0.01)  # Species-specific detection intercept
+  }
+  beta2 ~ dnorm(0, 0.01)
+  
+  # Occupancy model
+  for (i in 1:n_species) {
+    for (l in 1:n_locations) {
+      logit(psi[i,l]) <- alpha0[i] + alpha1[i] * use[l] + alpha2[i] * castanheiras[l]
+      z[i,l] ~ dbern(psi[i,l])
+      
+      ### detection probability (plot) ## output for each species ** important
+      for (o in 1:n_occasions[l]) {
+        logit(p[i,l,o]) <- beta0[i] + beta2 * effort[l,o]
+        y[i,l,o] ~ dbern(z[i,l] * p[i,l,o])
+      }
+    }
+  }
+  
+  # Derived quantities
+  for (i in 1:n_species) {
+    psi_mean[i] <- mean(psi[i,])
+  }
+  for (l in 1:n_locations) {
+    species_richness[l] <- sum(z[,l])
+  }
+}
+

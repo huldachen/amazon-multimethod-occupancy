@@ -1,0 +1,40 @@
+
+model {
+  # Priors
+  for (i in 1:n_species) {
+    alpha0[i] ~ dnorm(0, 0.01)
+    alpha1[i] ~ dnorm(0, 0.01)
+    alpha2[i] ~ dnorm(0, 0.01)
+    beta0[i] ~ dnorm(0, 0.01)
+  }
+  for (w in 1:n_weather) {
+    beta1[w] ~ dnorm(0, 0.01)
+  }
+  beta2 ~ dnorm(0, 0.01)
+  
+  # Occupancy model with Bernoulli detection
+  for (i in 1:n_species) {
+    for (l in 1:n_locations) {
+      # Occupancy probability
+      logit(psi[i,l]) <- alpha0[i] + alpha1[i] * use[l] + alpha2[i] * castanheiras[l]
+      z[i,l] ~ dbern(psi[i,l])
+      
+      for (o in 1:n_occasions[l]) {
+        # Detection probability when species is present
+        logit(p[i,l,o]) <- beta0[i] + beta1[weather[l,o]] + beta2 * effort[l,o]
+        
+        # Conditional detection (Bernoulli if present, 0 if absent)
+        y[i,l,o] ~ dbern(z[i,l] * p[i,l,o])
+      }
+    }
+  }
+  
+  # Derived quantities
+  for (i in 1:n_species) {
+    psi_mean[i] <- mean(psi[i,])
+  }
+  for (l in 1:n_locations) {
+    species_richness[l] <- sum(z[,l])
+  }
+}
+

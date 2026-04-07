@@ -1,0 +1,31 @@
+
+model {
+  # Priors
+  for (i in 1:n_species) {
+    alpha0[i] ~ dnorm(0, 0.01)
+    alpha1[i] ~ dnorm(0, 0.01)
+    alpha2[i] ~ dnorm(0, 0.01)
+    beta0[i] ~ dnorm(0, 0.01)
+  }
+  
+  # TRANSECT LEVEL
+  for (i in 1:n_species) {
+    for (t in 1:n_t) {
+      logit(psi[i,t]) <- alpha0[i] + alpha1[i] * use[t] + alpha2[i] * castanheiras[t]
+      z[i,t] ~ dbern(psi[i,t])
+      for (o in 1:n_occasions[t]) {
+        logit(p[i,t,o]) <- beta0[i]
+        y[i,t,o] ~ dbern(z[i,t] * p[i,t,o])
+      }
+    }
+  }
+  
+  # Derived
+  for (i in 1:n_species) {
+    psi_mean[i] <- mean(psi[i,1:n_t])
+  }
+  for (t in 1:n_t) {
+    species_richness[t] <- sum(z[1:n_species,t])
+  }
+}
+
